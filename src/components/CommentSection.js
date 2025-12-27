@@ -7,14 +7,14 @@ export default function CommentSection({ postId }) {
   const [text, setText] = useState('');
 
   useEffect(() => {
-    fetch(`http://localhost:4000/comment/${postId}`)
+    fetch(`${process.env.REACT_APP_API_URL}/comment/${postId}`)
       .then(res => res.json())
       .then(data => setComments(data));
   }, [postId]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const response = await fetch('http://localhost:4000/comment', {
+    const response = await fetch(`${process.env.REACT_APP_API_URL}/comment`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ postId, author, text })
